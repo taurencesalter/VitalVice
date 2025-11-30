@@ -1,0 +1,26 @@
+name: '6-Platform CI/CD'
+on: [push, pull_request]
+jobs:
+  flutter:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        platform: [android, ios, windows, macos, linux, web]
+    steps:
+    - uses: actions/checkout@v4
+    - uses: subosito/flutter-action@v2
+      with:
+        channel: stable
+        cache: true
+    - run: flutter pub get
+    - run: flutter analyze
+    - name: Build ${{ matrix.platform }}
+      run: |
+        case ${{ matrix.platform }} in
+          android) flutter build apk ;;
+          ios) flutter build ios ;;
+          windows) flutter build windows ;;
+          macos) flutter build macos ;;
+          linux) flutter build linux ;;
+          web) flutter build web ;;
+        esac

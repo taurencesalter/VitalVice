@@ -1,0 +1,17 @@
+# Flutter ALL PLATFORMS
+.dart_tool/ .flutter-plugins* .packages build/ coverage/
+
+# MOBILE
+/src/app/android/app/build/
+/src/app/ios/Pods/
+
+# DESKTOP
+/src/app/windows/build/
+/src/app/macos/build/
+/src/app/linux/build/
+
+# WEB
+/src/app/web/build/
+
+# DevOps
+*.tfstate* .terraform/ infra/firebase/**/*.json environments/**/*.json
