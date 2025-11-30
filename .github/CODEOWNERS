@@ -1,0 +1,9 @@
+# Platform leads
+/src/app/android/ @your-android-lead
+/src/app/ios/ @your-ios-lead
+/src/app/windows/ @your-desktop-lead
+
+# Core team
+infra/ @your-devops-lead
+.github/ @your-devops-lead
+lib/ @your-flutter-lead

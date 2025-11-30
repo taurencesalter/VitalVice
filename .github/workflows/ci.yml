@@ -1,26 +1,37 @@
-name: '6-Platform CI/CD'
-on: [push, pull_request]
+name: VitaVice CI (6 Platforms)
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
 jobs:
-  flutter:
+  analyze:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.24.0'
+          channel: stable
+      - run: flutter pub get
+      - run: flutter analyze --fatal-infos
+      
+  test:
+    needs: analyze
     runs-on: ubuntu-latest
     strategy:
       matrix:
         platform: [android, ios, windows, macos, linux, web]
     steps:
-    - uses: actions/checkout@v4
-    - uses: subosito/flutter-action@v2
-      with:
-        channel: stable
-        cache: true
-    - run: flutter pub get
-    - run: flutter analyze
-    - name: Build ${{ matrix.platform }}
-      run: |
-        case ${{ matrix.platform }} in
-          android) flutter build apk ;;
-          ios) flutter build ios ;;
-          windows) flutter build windows ;;
-          macos) flutter build macos ;;
-          linux) flutter build linux ;;
-          web) flutter build web ;;
-        esac
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.24.0'
+          channel: stable
+          with-vendor: true
+      - run: flutter pub get
+      - name: Test ${{ matrix.platform }}
+        run: flutter test --platform=${{ matrix.platform }} --coverage
+      - name: Upload coverage
+        uses: codecov/codecov-action@v4

@@ -1,0 +1,16 @@
+name: Project Automation
+on:
+  issues:
+    types: [opened, labeled, closed]
+  pull_request:
+    types: [opened, synchronize, closed]
+
+jobs:
+  automate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/add-to-project@v2
+        if: github.event.action == 'opened'
+        with:
+          project-url: https://github.com/orgs/kingozone/projects/1
+          label: "triage"
