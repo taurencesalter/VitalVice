@@ -1,6 +1,6 @@
 <queries>
-  <healthConnect />
-  <intent>
-    <action android:name="androidx.health.connect.FEATURE_READ_DATA"/>
-  </intent>
+    <healthConnect />
+    <intent>
+        <action android:name="androidx.health.connect.FEATURE_READ_DATA"/>
+    </intent>
 </queries>
