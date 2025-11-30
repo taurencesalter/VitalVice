@@ -1,17 +1,150 @@
 # Flutter ALL PLATFORMS
-.dart_tool/ .flutter-plugins* .packages build/ coverage/
+.dart_tool/
+.flutter-plugins*
+.packages
+build/
+coverage/
+lib/generated_plugin_registrant.dart
+.flutter-versions
 
-# MOBILE
+# MOBILE - VitaVice Structure
 /src/app/android/app/build/
+/src/app/android/google-services.json
 /src/app/ios/Pods/
+/src/app/ios/GoogleService-Info.plist
 
-# DESKTOP
+# DESKTOP - VitaVice Structure
 /src/app/windows/build/
 /src/app/macos/build/
 /src/app/linux/build/
 
-# WEB
+# WEB - VitaVice Structure
 /src/app/web/build/
+/src/app/web/firebase-messaging-sw.js
+/src/app/web/google-services.json
+/src/app/web/GoogleService-Info.plist
 
-# DevOps
-*.tfstate* .terraform/ infra/firebase/**/*.json environments/**/*.json
+# DevOps & Infrastructure
+*.tfstate*
+*.tfstate.backup
+.terraform/
+.terraform.lock.hcl
+infra/firebase/**/*.json
+infra/environments/**/*.json
+environments/**/*.json
+
+# CREDENTIALS & SECRETS (Excluded as requested)
+src/app/firebase/**/*.json
+src/app/environments/**/*.json
+src/app/.env
+src/app/.env.*
+/credentials.json
+.env
+*.pem
+*.key
+*.crt
+*.cer
+*.jks
+keystore.properties
+
+# IDEs & Editors
+.vscode/
+.idea/
+.history/
+*.code-workspace
+.vscode-test/
+out/
+*.iml
+*.ipr
+*.iws
+*.log
+*.swp
+*.swo
+
+# Dependencies & Locks
+pubspec.lock
+node_modules/
+yarn.lock
+package-lock.json
+pnpm-lock.yaml
+
+# OS Generated Files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/
+*.tmp
+*.bak
+*.swp
+*.swo
+*.temp
+
+# Compiled Files (All Platforms)
+*.class
+*.jar
+*.war
+*.ear
+*.dex
+*.apk
+*.aab
+*.ipa
+*.app
+*.dylib
+*.so
+*.dll
+*.pdb
+*.lib
+*.o
+*.obj
+*.pyc
+*.pyo
+*.pyd
+*.exe
+
+# Databases & Backups
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.sql
+*.zip
+*.tar.gz
+*.rar
+*.7z
+*.gz
+*.tgz
+*.bz2
+
+# Logs & Temp
+*.log
+logs/
+tmp/
+temp/
+
+# Flutter Platform Builds (Explicit)
+**/build/
+android/app/build/
+ios/build/
+windows/build/
+macos/build/
+linux/build/
+web/build/
+
+# Firebase Specific
+**/google-services.json
+**/GoogleService-Info.plist
+**/firebase_options.dart
+
+# CI/CD Artifacts
+.coverage/
+coverage/
+.nyc_output/
+.nyc_output/
+lcov.info
+
+# End of https://www.toptal.com/developers/gitignore/api/flutter,android,ios,macos,windows,linux,web,visualstudiocode,jetbrains
