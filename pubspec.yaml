@@ -31,7 +31,7 @@ dependencies:
   # Monitoring
   sentry_flutter: ^8.11.0
   # Desktop/Web
-  desktop_notifications: ^0.7.0
+  # desktop_notifications: ^0.7.0 # REMOVED: version unavailable
 
 dev_dependencies:
   flutter_test: { sdk: flutter }
