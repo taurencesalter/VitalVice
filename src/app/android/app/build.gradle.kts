@@ -7,11 +7,11 @@ plugins {
 }
 
 android {
-    namespace = "com.vitavice.vita_vice"
+    namespace = "com.vitalvice.vital_vice"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.vitavice.vita_vice"
+        applicationId = "com.vitalvice.vital_vice"
         minSdk = 26
         targetSdk = 35
         versionCode = 1
