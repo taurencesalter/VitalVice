@@ -1,0 +1,28 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "framework": "other",
+  "regions": ["iad1"],
+  "env": {
+    "SUPABASE_URL": "@supabase_url",
+    "SUPABASE_ANON_KEY": "@supabase_anon_key",
+    "SUPABASE_SERVICE_ROLE_KEY": "@supabase_service_role_key",
+    "OPENAI_API_KEY": "@openai_api_key",
+    "SENTRY_DSN": "@sentry_dsn",
+    "LINEAR_API_KEY": "@linear_api_key",
+    "LINEAR_TEAM_ID": "@linear_team_id",
+    "POSTHOG_API_KEY": "@posthog_api_key",
+    "POSTHOG_HOST_URL": "@posthog_host_url"
+  },
+  "git": {
+    "deploymentEnabled": {
+      "main": true
+    }
+  },
+  "functions": {
+    "supabase/functions/*/": {
+      "memory": 1024,
+      "maxDuration": 60
+    }
+  }
+}
